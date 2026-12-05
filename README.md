@@ -95,8 +95,8 @@ run from the Actions tab.
 - **Releases** (`.github/workflows/release-please.yml`): release-please keeps a release PR open
   from the conventional commits on `main`; merging it tags `vX.Y.Z`, writes `CHANGELOG.md` and
   `version.txt`, and attaches `quests.zip` (built by `scripts/package.py`). PR titles must be
-  conventional commits (`.github/workflows/pr-title.yml`), since squash merges use them. The Android app is a
-  second package: merging the same release PR also tags `android-vX.Y.Z` and attaches the signed APK.
+  conventional commits (`.github/workflows/pr-title.yml`), since squash merges use them. The Android app shares
+  the version: every release also attaches the signed `quests-android-vX.Y.Z.apk`.
 
 ## Layout
 

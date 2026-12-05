@@ -29,15 +29,13 @@ instead of base64) and run `./gradlew assembleRelease` in `android/`.
 
 ## Releases
 
-Releases are made by [release-please](https://github.com/googleapis/release-please), as a second package next to the
-spruce app:
+Releases are made by [release-please](https://github.com/googleapis/release-please). The Android app and the spruce
+app share one version and one release:
 
-- Use [Conventional Commits](https://www.conventionalcommits.org) for commits and PR titles. A commit that touches
-  `android/` counts toward the Android release; one that only touches `android/` (or the Android-only workflow and
-  notes) is left out of the spruce app's.
-- Each push to `main` updates the one combined release PR (`chore: release main`) covering both packages. Merging it tags `android-v<version>`, creates the GitHub release and
-  attaches the signed `quests-android-v<version>.apk`.
-- Run `scripts/setup-signing.sh` before merging the first Android release PR, otherwise `release-apk` fails on missing
-  secrets (re-run the job after setting them).
-- Never edit `android/version.txt` or the manifest by hand. Gradle reads `versionName` from `version.txt`, and
-  `versionCode` is computed from it (`1.2.3` gives `1002003`).
+- Use [Conventional Commits](https://www.conventionalcommits.org) for commits and PR titles.
+- Each push to `main` updates the release PR. Merging it tags `v<version>`, creates the GitHub release and attaches
+  both `quests.zip` and the signed `quests-android-v<version>.apk`.
+- Run `scripts/setup-signing.sh` before merging the first release PR that includes the app, otherwise `release-apk`
+  fails on missing secrets (re-run the job after setting them).
+- Never edit the root `version.txt` or the manifest by hand. Gradle reads `versionName` from the root `version.txt`,
+  and `versionCode` is computed from it (`1.2.3` gives `1002003`).

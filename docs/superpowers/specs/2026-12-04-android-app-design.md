@@ -48,8 +48,8 @@ scripts/gen_android_strings.py  lang JSON -> android/app/src/main/res/values-*/s
 ```
 
 `android/` is separate: its own Gradle build, its own CI workflow (path-filtered to `android/**`,
-`rules/**` and the lang files), its own release-please package and tag (`android-vX.Y.Z`); the
-root package excludes `android/`. Nothing in `App/Quests` imports from `android/` or the reverse.
+`rules/**` and the lang files). Releases are shared: one release-please package, one version and
+tag (`vX.Y.Z`) for both apps, each release carrying the spruce zip and the APK. Nothing in `App/Quests` imports from `android/` or the reverse.
 
 ## Rules: one definition, two implementations
 
@@ -182,7 +182,7 @@ emulator the user picked in ES-DE and double-counts with ES-DE's pending game-en
   strings (setup, health check) live in `android/lang/<Language>.json` with the same
   matching-keys tests.
 - Icon: `scripts/render_icon.py` also renders the adaptive-icon foreground.
-- Distribution: signed APK attached to the `android-v*` GitHub release (see below).
+- Distribution: signed APK attached to each `v*` GitHub release (see below).
 
 ## Approaches considered
 
@@ -234,9 +234,10 @@ revised with the user before building it; dual-screen support may move out of v1
   (the same layout now on the android-mdns item). It then reads the attachment back and checks it
   matches the keystore before finishing. `app/build.gradle.kts` reads them from the environment; without them a
   release build is unsigned and CI fails with a pointer to the README.
-- `versionName` from `android/version.txt`, `versionCode` computed from it (`1.2.3` → `1002003`).
-- release-please package `android` (tag `android-vX.Y.Z`); its release job builds
-  `assembleRelease`, verifies with `apksigner`, uploads `quests-android-vX.Y.Z.apk`.
+- `versionName` from the root `version.txt`, `versionCode` computed from it (`1.2.3` → `1002003`).
+- One release-please package for both apps (tag `vX.Y.Z`). The release job builds
+  `assembleRelease`, verifies with `apksigner`, uploads `quests-android-vX.Y.Z.apk` next to
+  `quests.zip`.
 
 ## Left to the builder
 

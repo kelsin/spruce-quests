@@ -52,66 +52,6 @@
           "type": "ci",
           "section": ":gear: Continuous Integration"
         }
-      ],
-      "exclude-paths": [
-        "android",
-        ".github/workflows/android.yml",
-        "docs/android-notes.md"
-      ]
-    },
-    "android": {
-      "release-type": "simple",
-      "package-name": "quests-android",
-      "component": "android",
-      "include-component-in-tag": true,
-      "include-v-in-tag": true,
-      "initial-version": "0.1.0",
-      "bump-minor-pre-major": true,
-      "changelog-sections": [
-        {
-          "type": "feat",
-          "section": ":video_game: Features"
-        },
-        {
-          "type": "fix",
-          "section": ":bug: Bug Fixes"
-        },
-        {
-          "type": "perf",
-          "section": ":zap: Performance Improvements"
-        },
-        {
-          "type": "revert",
-          "section": ":rewind: Reverts"
-        },
-        {
-          "type": "chore",
-          "section": ":broom: Chores"
-        },
-        {
-          "type": "docs",
-          "section": ":book: Documentation"
-        },
-        {
-          "type": "style",
-          "section": ":art: Styles"
-        },
-        {
-          "type": "refactor",
-          "section": ":hammer_and_wrench: Code Refactoring"
-        },
-        {
-          "type": "test",
-          "section": ":traffic_light: Tests"
-        },
-        {
-          "type": "build",
-          "section": ":package: Build System"
-        },
-        {
-          "type": "ci",
-          "section": ":gear: Continuous Integration"
-        }
       ]
     }
   }

@@ -3,8 +3,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// release-please owns version.txt (release-type "simple"); never edit it by hand.
-val appVersion: String = rootProject.file("version.txt").readText().trim()
+// The app shares the repo's version: release-please owns the root version.txt (release-type "simple"); never edit
+// it by hand.
+val appVersion: String = rootProject.file("../version.txt").readText().trim()
 
 // 1.2.3 -> 1002003, so every release has a larger versionCode than the one before (at least 1: 0.0.0 is the
 // placeholder before the first release).
