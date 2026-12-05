@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/kelsin/quests/compare/v0.1.3...v0.2.0) (2026-12-05)
+
+
+### :video_game: Features
+
+* **android:** foundation, rules core and Phase 0 probe ([#11](https://github.com/kelsin/quests/issues/11)) ([dc7e336](https://github.com/kelsin/quests/commit/dc7e33679b543ccbba3358945c280ef86e354dd0))
+
 ## [0.1.3](https://github.com/kelsin/quests/compare/v0.1.2...v0.1.3) (2026-12-05)
 
 
